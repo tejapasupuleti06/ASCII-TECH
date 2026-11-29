@@ -1,7 +1,26 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" style="background-color: #0c0b0a;">
 <head>
   <meta charset="UTF-8">
+  <style>
+    html, body {
+      background-color: #0c0b0a !important;
+      color: #f2f2ef;
+      margin: 0;
+      padding: 0;
+    }
+    .peacock-loader-overlay {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      background-color: #000000;
+      z-index: 999999;
+    }
+    .headline-line.line-1 {
+      color: #E5E5E5;
+    }
+  </style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -41,23 +60,22 @@
   <meta name="twitter:title" content="ASCIITECH | Curated Design Studio – Web, Graphic & Poster Design">
   <meta name="twitter:description" content="ASCIITECH is a curated design studio for website design, branding, graphic design, poster designing and 3D visualization, creating distinctive digital and visual identities.">
   <meta name="twitter:image" content="https://www.asciitech.online/assets/logos/ascii%20new.png">
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&f[]=satoshi@400,500,700&display=swap">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <!-- Three.js 3D Engine -->
-  <script src="assets/loader/three.min.js"></script>
-  <!-- Lenis Smooth Inertial Scrolling with Subresource Integrity (SRI) -->
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" integrity="sha384-tKsJDT6PlUI0pSBt9/sBKJluKgA19/a6mBrDsZaXotLB4ZYfMGM6xt6/WgGpYhTm" crossorigin="anonymous"></script>
   <!-- Vercel Web Analytics -->
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   </script>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
-<body>
+<body style="background-color: #0c0b0a; color: #f2f2ef;">
   <!-- ================= 3D PEACOCK LOADING ANIMATION ================= -->
-  <div id="peacock-loader-overlay" class="peacock-loader-overlay" role="status" aria-label="Loading ASCIITECH" aria-live="polite">
+  <div id="peacock-loader-overlay" class="peacock-loader-overlay" style="background-color: #000000;" role="status" aria-label="Loading ASCIITECH" aria-live="polite">
     <script>
       (function() {
         try {
@@ -101,7 +119,7 @@
   <!-- Dark Scrim Backdrop (Dims hero on left when menu opens) -->
   <div id="menu-scrim" class="menu-scrim" aria-hidden="true"></div>
 
-  <!-- Right-Side Slide-in Navigation Panel (Matches Reference Design) -->
+  <!-- Full-Screen Architectural Navigation Overlay (Item 21) -->
   <div 
     id="menu-panel" 
     class="menu-panel" 
@@ -109,68 +127,59 @@
     aria-modal="true" 
     aria-label="Navigation Menu"
     aria-hidden="true"
+    inert
   >
     <div class="panel-inner">
-      <!-- Top Divider below header level -->
       <div class="panel-header-spacer"></div>
-      <div class="panel-divider top-divider" role="separator" aria-hidden="true"></div>
 
-      <!-- Navigation Links (No numbers, no arrows) -->
+      <!-- Main Staggered Links -->
       <nav class="panel-nav" aria-label="Main Navigation">
         <ul class="panel-list">
           <li class="panel-item" style="--item-index: 0">
-            <a href="#studio" class="panel-link">Curated Studio</a>
+            <span class="panel-idx">01</span>
+            <a href="#hero" class="panel-link js-nav-link">Home</a>
           </li>
           <li class="panel-item" style="--item-index: 1">
-            <a href="#showcase" class="panel-link js-nav-link">Selected Work</a>
+            <span class="panel-idx">02</span>
+            <a href="#showcase" class="panel-link js-nav-link">Work</a>
           </li>
           <li class="panel-item" style="--item-index: 2">
-            <a href="#core-disciplines" class="panel-link js-nav-link">Services &amp; Disciplines</a>
+            <span class="panel-idx">03</span>
+            <a href="#core-disciplines" class="panel-link js-nav-link">Services</a>
           </li>
           <li class="panel-item" style="--item-index: 3">
-            <a href="#brand-identity" class="panel-link js-nav-link">Brand Identity Archive</a>
+            <span class="panel-idx">04</span>
+            <a href="#process" class="panel-link js-nav-link">Process</a>
           </li>
           <li class="panel-item" style="--item-index: 4">
-            <a href="#founders" class="panel-link">The Founders</a>
+            <span class="panel-idx">05</span>
+            <a href="#founders" class="panel-link js-nav-link">Founders</a>
           </li>
           <li class="panel-item" style="--item-index: 5">
-            <a href="posters.html" class="panel-link">Poster Design &amp; Artwork Gallery</a>
-          </li>
-          <li class="panel-item" style="--item-index: 6">
-            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=asciisupport@gmail.com" target="_blank" rel="noopener noreferrer" class="panel-link">Direct Inquiries</a>
+            <span class="panel-idx">06</span>
+            <a href="#contact" class="panel-link js-nav-link">Contact</a>
           </li>
         </ul>
       </nav>
 
-      <!-- Bottom Direct Contact Section -->
-      <div class="panel-contact-section">
-        <div class="panel-divider bottom-divider" role="separator" aria-hidden="true"></div>
-        <span class="contact-label">DIRECT CONTACT</span>
+      <!-- Bottom Direct Contact & Metadata Section -->
+      <div class="panel-footer-row">
+        <div class="panel-meta-block">
+          <span class="contact-label">DIRECT ENQUIRIES</span>
+          <a href="https://mail.google.com/mail/?view=cm&fs=1&to=asciisupport@gmail.com" target="_blank" rel="noopener noreferrer" class="panel-direct-email">asciisupport@gmail.com</a>
+        </div>
         
-        <div class="contact-pills-row">
-          <a href="https://wa.me/919701173777?text=Hi%20ASCIITECH%2C%20I%20would%20like%20to%20enquire%20about%20a%20project." target="_blank" rel="noopener" class="contact-pill pill-whatsapp" aria-label="Contact via WhatsApp">
-            <svg class="pill-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
-            </svg>
-            <span>WhatsApp</span>
-          </a>
-
-          <a href="tel:+919701173777" class="contact-pill pill-phone" aria-label="Call +91 97011 73777">
-            <svg class="pill-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-            </svg>
-            <span>+91 97011 73777</span>
-          </a>
+        <div class="panel-meta-block">
+          <span class="contact-label">LOCATION &amp; TIME</span>
+          <span class="panel-meta-text">HYDERABAD, IN &middot; <span id="studio-live-time">15:30 IST</span></span>
         </div>
 
-        <div class="contact-email-row">
-          <a href="https://mail.google.com/mail/?view=cm&fs=1&to=asciisupport@gmail.com" target="_blank" rel="noopener noreferrer" class="contact-pill pill-email" aria-label="Email asciisupport@gmail.com">
-            <svg class="pill-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="2" y="4" width="20" height="16" rx="2"/>
-              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
-            </svg>
-            <span>asciisupport@gmail.com</span>
-          </a>
+        <div class="panel-meta-block">
+          <span class="contact-label">CONNECT</span>
+          <div class="panel-social-pills">
+            <a href="https://wa.me/919701173777?text=Hi%20ASCIITECH%2C%20I%20would%20like%20to%20enquire%20about%20a%20project." target="_blank" rel="noopener" class="contact-pill pill-whatsapp">WhatsApp</a>
+            <a href="https://www.instagram.com/asciitech_/" target="_blank" rel="noopener" class="contact-pill pill-email">Instagram</a>
+          </div>
         </div>
       </div>
     </div>
@@ -195,7 +204,7 @@
       <div class="hero-scrim" aria-hidden="true"></div>
 
       <!-- Layer 4: Hero Content (Headline & Studio Services) -->
-      <div class="hero-content">
+      <div class="hero-content" id="studio">
         <div class="hero-headline-block">
           <h1 class="hero-headline" aria-label="ASCIITECH — Curated Design Studio">
             <span class="headline-mask line-1-mask">
@@ -215,9 +224,9 @@
                     <li style="--s-index: 3">3D Rendering</li>
                   </ul>
                 </div>
-                <!-- Word 'Studio' with mobile accent dot -->
+                <!-- Word 'Studio' without dot -->
                 <span class="headline-mask word-studio-mask">
-                  <span class="headline-line line-2">Studio<span class="accent-dot">.</span></span>
+                  <span class="headline-line line-2">Studio</span>
                 </span>
               </span>
             </span>
@@ -229,28 +238,71 @@
 
     <!-- ================= CORE DISCIPLINES SECTION (Expanding Panels) ================= -->
     <section class="cd" id="core-disciplines" aria-label="Core Disciplines">
+      <h2 class="sr-only">Core Disciplines &amp; Services</h2>
       <div class="cd-container">
         <div class="row">
-          <article class="pn on" tabindex="0" role="button" aria-expanded="true" data-index="0">
+          <div class="pn on" tabindex="0" role="button" aria-expanded="true" data-index="0">
             <h3 class="vt">Website</h3>
-            <div class="art"><div class="win"><b></b><b></b><b></b><b></b></div></div>
+            <div class="art">
+              <div class="win-terminal">
+                <div class="term-dots"><span></span><span></span><span></span></div>
+                <div class="term-lines">
+                  <code>const studio = new ASCIITECH();</code>
+                  <code>studio.render({ motion: true });</code>
+                  <div class="term-cursor"></div>
+                </div>
+              </div>
+            </div>
             <div class="body"><span class="feat">FEATURED</span><h3>Website</h3><p>Fast, animated sites built to turn visitors into clients.</p><ul class="tags"><li>Design</li><li>Build</li><li>Motion</li></ul></div>
-          </article>
-          <article class="pn" tabindex="0" role="button" aria-expanded="false" data-index="1">
+          </div>
+          <div class="pn" tabindex="0" role="button" aria-expanded="false" data-index="1">
             <h3 class="vt">Branding</h3>
-            <div class="art"><div class="rings"><i></i><i></i><i></i></div></div>
+            <div class="art">
+              <div class="brand-compass">
+                <svg viewBox="0 0 200 200" class="compass-svg" aria-hidden="true">
+                  <circle cx="100" cy="100" r="85" class="c-ring" />
+                  <circle cx="100" cy="100" r="52" class="c-ring-inner" />
+                  <circle cx="100" cy="100" r="24" class="c-core" />
+                  <line x1="100" y1="5" x2="100" y2="195" class="c-axis" />
+                  <line x1="5" y1="100" x2="195" y2="100" class="c-axis" />
+                  <path d="M 48,100 A 52,52 0 0,1 152,100" class="c-arc" />
+                </svg>
+              </div>
+            </div>
             <div class="body"><h3>Branding</h3><p>Identities and systems that people remember at a glance.</p><ul class="tags"><li>Logo</li><li>Guidelines</li><li>Voice</li></ul></div>
-          </article>
-          <article class="pn" tabindex="0" role="button" aria-expanded="false" data-index="2">
+          </div>
+          <div class="pn" tabindex="0" role="button" aria-expanded="false" data-index="2">
             <h3 class="vt">Graphic Designing</h3>
-            <div class="art"><div class="shapes"><i></i><i></i><i></i></div></div>
+            <div class="art">
+              <div class="poster-stack">
+                <div class="poster-layer layer-back"></div>
+                <div class="poster-layer layer-mid">
+                  <span class="poster-mono">GRID // 02</span>
+                </div>
+                <div class="poster-layer layer-front">
+                  <span class="poster-swiss">SWISS</span>
+                </div>
+              </div>
+            </div>
             <div class="body"><h3>Graphic Designing</h3><p>Posters, social and print work with a clear point of view.</p><ul class="tags"><li>Social</li><li>Print</li><li>Packaging</li></ul></div>
-          </article>
-          <article class="pn" tabindex="0" role="button" aria-expanded="false" data-index="3">
+          </div>
+          <div class="pn" tabindex="0" role="button" aria-expanded="false" data-index="3">
             <h3 class="vt">3D Rendering</h3>
-            <div class="art"><div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="art">
+              <div class="wire-prism">
+                <svg viewBox="0 0 200 200" class="prism-svg" aria-hidden="true">
+                  <polygon points="100,20 180,68 180,148 100,188 20,148 20,68" class="poly-outer" />
+                  <line x1="100" y1="20" x2="100" y2="108" class="poly-inner" />
+                  <line x1="180" y1="68" x2="100" y2="108" class="poly-inner" />
+                  <line x1="180" y1="148" x2="100" y2="188" class="poly-inner" />
+                  <line x1="20" y1="148" x2="100" y2="188" class="poly-inner" />
+                  <line x1="20" y1="68" x2="100" y2="108" class="poly-inner" />
+                  <line x1="100" y1="108" x2="100" y2="188" class="poly-inner" />
+                </svg>
+              </div>
+            </div>
             <div class="body"><h3>3D Rendering</h3><p>Product and space visuals that feel real before they exist.</p><ul class="tags"><li>Product</li><li>Interior</li><li>Animation</li></ul></div>
-          </article>
+          </div>
         </div>
       </div>
     </section>
@@ -260,11 +312,36 @@
       <div class="crafted-track" id="crafted-track">
         <div class="crafted-stage" id="crafted-stage">
           <div class="crafted-layout">
-            <div class="it i1"><img alt="Coding at a laptop" src="assets/crafted/i1.jpg" loading="lazy" width="1000" height="625"></div>
-            <div class="it i2"><img alt="Creative poster artwork" src="assets/crafted/i2.jpg" loading="lazy" width="720" height="900"></div>
-            <div class="it i3"><img alt="Digital face" src="assets/crafted/i3.jpg" loading="lazy" width="800" height="800"></div>
-            <div class="it i4"><img alt="Red striped car" src="assets/crafted/i4.jpg" loading="lazy" width="900" height="675"></div>
-            <div class="it i5"><img alt="Pixelated car detail" src="assets/crafted/i5.jpg" loading="lazy" width="736" height="920"></div>
+            <div class="it i1">
+              <picture>
+                <source type="image/webp" srcset="assets/crafted/i1-sm.webp 374w, assets/crafted/i1.webp 668w" sizes="(max-width: 900px) 48vw, 334px">
+                <img alt="Coding at a laptop" src="assets/crafted/i1.jpg" loading="lazy" width="668" height="418">
+              </picture>
+            </div>
+            <div class="it i2">
+              <picture>
+                <source type="image/webp" srcset="assets/crafted/i2-sm.webp 296w, assets/crafted/i2.webp 494w" sizes="(max-width: 900px) 38vw, 247px">
+                <img alt="Creative poster artwork" src="assets/crafted/i2.jpg" loading="lazy" width="494" height="618">
+              </picture>
+            </div>
+            <div class="it i3">
+              <picture>
+                <source type="image/webp" srcset="assets/crafted/i3-sm.webp 264w, assets/crafted/i3.webp 490w" sizes="(max-width: 900px) 34vw, 245px">
+                <img alt="Digital face" src="assets/crafted/i3.jpg" loading="lazy" width="490" height="490">
+              </picture>
+            </div>
+            <div class="it i4">
+              <picture>
+                <source type="image/webp" srcset="assets/crafted/i4-sm.webp 234w, assets/crafted/i4.webp 528w" sizes="(max-width: 900px) 30vw, 264px">
+                <img alt="Red striped car" src="assets/crafted/i4.jpg" loading="lazy" width="528" height="396">
+              </picture>
+            </div>
+            <div class="it i5">
+              <picture>
+                <source type="image/webp" srcset="assets/crafted/i5-sm.webp 188w, assets/crafted/i5.webp 514w" sizes="(max-width: 900px) 24vw, 257px">
+                <img alt="Pixelated car detail" src="assets/crafted/i5.jpg" loading="lazy" width="514" height="642">
+              </picture>
+            </div>
           </div>
           <h2 class="crafted-title">
             <span class="ln"><span>Crafted<span class="fr"> from</span></span></span>
@@ -280,6 +357,7 @@
         <!-- Minimal Short Interesting Title -->
         <div class="workflow-video-header reveal-item">
           <h2 class="workflow-video-title">FROM CODE TO CRAFT</h2>
+          <p class="workflow-video-caption">PRECISION MOTION & PROCEDURAL WORKFLOW</p>
         </div>
 
         <div class="workflow-video-frame">
@@ -308,73 +386,101 @@
           <!-- Card 1: Active on load (Surprise Cakes mark) -->
           <li 
             class="brand-card is-active" 
-            tabindex="0" 
-            role="button" 
-            aria-label="Surprise Cakes Brand Deck"
-            aria-current="true"
             data-index="0"
             data-pdf="assets/pdfs/surprise-cakes-deck.pdf"
             data-title="Surprise Cakes — Brand Deck"
           >
             <a href="assets/pdfs/surprise-cakes-deck.pdf" class="brand-card-link" aria-label="Open Surprise Cakes Brand Deck">
-              <img src="assets/logos/mark-01.png" alt="Surprise Cakes mark" class="logo-mark mark-seal" loading="eager" width="644" height="644" />            </a>
+              <picture>
+                <source type="image/webp" srcset="assets/logos/mark-01.webp">
+                <img src="assets/logos/mark-01.png" alt="Surprise Cakes mark" class="logo-mark mark-seal" loading="lazy" width="360" height="360" />
+              </picture>
+            </a>
+            <div class="brand-card-meta" aria-hidden="true">
+              <h3 class="brand-card-title">Surprise Cakes</h3>
+              <p class="brand-card-desc">Artisanal confectionary identity with bespoke packaging systems.</p>
+              <span class="brand-card-cta">View Brand Deck &rarr;</span>
+            </div>
           </li>
 
           <!-- Card 2: The Rore Club mark -->
           <li 
             class="brand-card" 
-            tabindex="0" 
-            role="button" 
-            aria-label="The Rore Club Brand Deck"
             data-index="1"
             data-pdf="assets/pdfs/the-rore-club-deck.pdf"
             data-title="The Rore Club — Brand Deck"
           >
             <a href="assets/pdfs/the-rore-club-deck.pdf" class="brand-card-link" aria-label="Open The Rore Club Brand Deck">
-              <img src="assets/logos/mark-02.png" alt="The Rore Club mark" class="logo-mark mark-r" loading="eager" width="398" height="332" />
+              <picture>
+                <source type="image/webp" srcset="assets/logos/mark-02.webp">
+                <img src="assets/logos/mark-02.png" alt="The Rore Club mark" class="logo-mark mark-r" loading="lazy" width="360" height="300" />
+              </picture>
             </a>
+            <div class="brand-card-meta" aria-hidden="true">
+              <h3 class="brand-card-title">The Rore Club</h3>
+              <p class="brand-card-desc">Contemporary clothing brand &amp; luxury apparel collection.</p>
+              <span class="brand-card-cta">View Brand Deck &rarr;</span>
+            </div>
           </li>
 
           <!-- Card 3: Suzen mark -->
           <li 
             class="brand-card" 
-            tabindex="0" 
-            role="button" 
-            aria-label="Suzen Brand Deck"
             data-index="2"
             data-pdf="assets/pdfs/suzen-deck.pdf"
             data-title="Suzen — Brand Deck"
           >
             <a href="assets/pdfs/suzen-deck.pdf" class="brand-card-link" aria-label="Open Suzen Brand Deck">
-              <img src="assets/logos/mark-03.png" alt="Suzen mark" class="logo-mark mark-spiral" loading="eager" width="210" height="210" />            </a>
+              <picture>
+                <source type="image/webp" srcset="assets/logos/mark-03.webp">
+                <img src="assets/logos/mark-03.png" alt="Suzen mark" class="logo-mark mark-spiral" loading="lazy" width="210" height="210" />
+              </picture>
+            </a>
+            <div class="brand-card-meta" aria-hidden="true">
+              <h3 class="brand-card-title">Suzen</h3>
+              <p class="brand-card-desc">Suzen is an AI-powered technology platform designed to bridge the gap between people, artificial intelligence, and emerging technologies.</p>
+              <span class="brand-card-cta">View Brand Deck &rarr;</span>
+            </div>
           </li>
 
           <!-- Card 4: LXSH Designz mark -->
           <li 
             class="brand-card" 
-            tabindex="0" 
-            role="button" 
-            aria-label="LXSH Designz Brand Deck"
             data-index="3"
             data-pdf="assets/pdfs/lxsh-designz-deck.pdf"
             data-title="LXSH Designz — Brand Deck"
           >
             <a href="assets/pdfs/lxsh-designz-deck.pdf" class="brand-card-link" aria-label="Open LXSH Designz Brand Deck">
-              <img src="assets/logos/mark-04.png" alt="LXSH Designz mark" class="logo-mark mark-figure" loading="eager" width="482" height="481" />            </a>
+              <picture>
+                <source type="image/webp" srcset="assets/logos/mark-04.webp">
+                <img src="assets/logos/mark-04.png" alt="LXSH Designz mark" class="logo-mark mark-figure" loading="lazy" width="360" height="360" />
+              </picture>
+            </a>
+            <div class="brand-card-meta" aria-hidden="true">
+              <h3 class="brand-card-title">LXSH Designz</h3>
+              <p class="brand-card-desc">Video editor portfolio &amp; visual storytelling.</p>
+              <span class="brand-card-cta">View Brand Deck &rarr;</span>
+            </div>
           </li>
 
           <!-- Card 5: Maxify mark -->
           <li 
             class="brand-card" 
-            tabindex="0" 
-            role="button" 
-            aria-label="Maxify Brand Deck"
             data-index="4"
             data-pdf="assets/pdfs/maxify-deck.pdf"
             data-title="Maxify — Brand Deck"
           >
             <a href="assets/pdfs/maxify-deck.pdf" class="brand-card-link" aria-label="Open Maxify Brand Deck">
-              <img src="assets/logos/mark-05.png" alt="Maxify mark" class="logo-mark mark-maxity" loading="eager" width="403" height="146" />            </a>
+              <picture>
+                <source type="image/webp" srcset="assets/logos/mark-05.webp">
+                <img src="assets/logos/mark-05.png" alt="Maxify mark" class="logo-mark mark-maxity" loading="lazy" width="360" height="130" />
+              </picture>
+            </a>
+            <div class="brand-card-meta" aria-hidden="true">
+              <h3 class="brand-card-title">Maxify</h3>
+              <p class="brand-card-desc">High-growth digital venture & technology brand positioning.</p>
+              <span class="brand-card-cta">View Brand Deck &rarr;</span>
+            </div>
           </li>
         </ul>
       </div>
@@ -413,8 +519,8 @@
             class="showcase-card" 
             tabindex="0" 
             role="link" 
-            aria-label="Surprise Cakes"
-            data-url="https://suprise-cakes.vercel.app/"
+            aria-label="Surprise Cakes Case Study"
+            data-url="case-studies/surprise-cakes.html"
             data-index="0"
           >
             <div class="showcase-media-frame">
@@ -429,18 +535,20 @@
               <div class="showcase-media-overlay" aria-hidden="true"></div>
               <div class="showcase-center-mark" aria-hidden="true">
                 <div class="showcase-logo-badge">
-                <img
-                  src="assets/showcase/logo-surprise-cakes.png"
-                  alt="Surprise Cakes logo"
-                  class="showcase-popup-logo"
-                  width="601"
-                  height="601"
-                />
+                  <img
+                    src="assets/showcase/logo-surprise-cakes.png"
+                    alt="Surprise Cakes logo"
+                    class="showcase-popup-logo"
+                    width="601"
+                    height="601"
+                  />
                 </div>
               </div>
             </div>
             <div class="showcase-card-header">
               <h3 class="showcase-card-name">Surprise Cakes</h3>
+              <p class="showcase-card-desc">Artisanal confectionery identity with bespoke packaging systems and high-conversion digital storefront.</p>
+              <span class="showcase-card-cta">View Case Study &rarr;</span>
             </div>
           </div>
 
@@ -449,8 +557,8 @@
             class="showcase-card" 
             tabindex="0" 
             role="link" 
-            aria-label="The Rore Club"
-            data-url="https://www.theroreclub.in/"
+            aria-label="The Rore Club Case Study"
+            data-url="case-studies/the-rore-club.html"
             data-index="1"
           >
             <div class="showcase-media-frame">
@@ -477,6 +585,8 @@
             </div>
             <div class="showcase-card-header">
               <h3 class="showcase-card-name">The Rore Club</h3>
+              <p class="showcase-card-desc">Contemporary clothing brand &amp; luxury apparel collection.</p>
+              <span class="showcase-card-cta">View Case Study &rarr;</span>
             </div>
           </div>
 
@@ -485,8 +595,8 @@
             class="showcase-card" 
             tabindex="0" 
             role="link" 
-            aria-label="PR Men Dot"
-            data-url="https://www.prmendotsaloon.in/"
+            aria-label="PR Men Dot Case Study"
+            data-url="case-studies/pr-men-dot.html"
             data-index="2"
           >
             <div class="showcase-media-frame">
@@ -513,6 +623,8 @@
             </div>
             <div class="showcase-card-header">
               <h3 class="showcase-card-name">PR Men Dot</h3>
+              <p class="showcase-card-desc">Premium grooming identity rooted in brutalist typographic clarity and spatial signage.</p>
+              <span class="showcase-card-cta">View Case Study &rarr;</span>
             </div>
           </div>
 
@@ -521,12 +633,12 @@
             class="showcase-card" 
             tabindex="0" 
             role="link" 
-            aria-label="Arogya Thatibellam"
-            data-url="https://arogya-weld.vercel.app/"
+            aria-label="Arogya Thatibellam Case Study"
+            data-url="case-studies/arogya-thatibellam.html"
             data-index="3"
           >
             <div class="showcase-media-frame">
-            <img
+              <img
                 src="assets/showcase/arogya-thatibellam-cover.jpg"
                 alt="Arogya Thatibellam"
                 class="showcase-media-img"
@@ -537,18 +649,24 @@
               <div class="showcase-media-overlay" aria-hidden="true"></div>
               <div class="showcase-center-mark" aria-hidden="true">
                 <div class="showcase-logo-badge">
-                  <img
-                    src="assets/showcase/logo-arogya.png"
-                    alt="Arogya Thatibellam logo"
-                    class="showcase-popup-logo"
-                    width="601"
-                    height="601"
-                  />
+                  <picture>
+                    <source type="image/webp" srcset="assets/showcase/logo-arogya.webp">
+                    <img
+                      src="assets/showcase/logo-arogya.png"
+                      alt="Arogya Thatibellam logo"
+                      class="showcase-popup-logo"
+                      loading="lazy"
+                      width="240"
+                      height="240"
+                    />
+                  </picture>
                 </div>
               </div>
             </div>
             <div class="showcase-card-header">
               <h3 class="showcase-card-name">Arogya Thatibellam</h3>
+              <p class="showcase-card-desc">Organic heritage brand translating ancient wellness and palm jaggery into contemporary packaging.</p>
+              <span class="showcase-card-cta">View Case Study &rarr;</span>
             </div>
           </div>
         </div>
@@ -564,7 +682,7 @@
         <div class="pth">
           <div class="stage">
             <div class="box">
-              <svg viewBox="0 0 1000 800" preserveAspectRatio="none">
+              <svg viewBox="0 0 1000 800" preserveAspectRatio="none" aria-hidden="true">
                 <path class="ghost" d="M120 40 C 880 90, 900 330, 520 400 C 140 470, 120 640, 500 690 C 700 715, 820 740, 860 780"/>
                 <path id="p" d="M120 40 C 880 90, 900 330, 520 400 C 140 470, 120 640, 500 690 C 700 715, 820 740, 860 780"/>
               </svg>
@@ -581,9 +699,9 @@
         <div class="lt pad" id="lt">
           <div class="mono">The background changes with you</div>
           <div class="stats">
-            <div><b data-n="40">0</b><span>Projects shipped</span></div>
-            <div><b data-n="12">0</b><span>Brands launched</span></div>
-            <div><b data-n="100">0</b><span>Percent in-house</span></div>
+            <div><b data-n="37">0</b><span>Projects shipped</span></div>
+            <div><b data-n="11">0</b><span>Brands launched</span></div>
+            <div><b data-n="92">0</b><span>In-house craft<small style="display:block;font-size:0.55em;font-weight:400;opacity:0.8;margin-top:4px;">Core studio delivery</small></span></div>
           </div>
         </div>
       </div>
@@ -598,17 +716,25 @@
             <h2 class="cr-founders-title">The people behind the work.</h2>
             <div class="team-layout">
               <figure class="team-card t">
-                <img src="assets/founders/teja.jpg" alt="Teja, Founder" loading="lazy" width="800" height="800">
+                <div class="ascii-portrait-wrap" data-img="assets/founders/teja.jpg">
+                  <canvas class="ascii-portrait-canvas" width="320" height="320" aria-hidden="true"></canvas>
+                  <img src="assets/founders/teja.jpg" alt="Teja, Founder &amp; Design Lead" class="founder-photo" loading="lazy" width="800" height="800">
+                </div>
                 <figcaption>
                   <h3>Teja</h3>
-                  <p>Founder</p>
+                  <span class="founder-role">Founder &amp; Design Lead</span>
+                  <p class="founder-bio">Directing brand visual systems, computational design, and creative direction.</p>
                 </figcaption>
               </figure>
               <figure class="team-card l">
-                <img src="assets/founders/lokesh.jpg" alt="Lokesh, Co-Founder" loading="lazy" width="800" height="1088">
+                <div class="ascii-portrait-wrap" data-img="assets/founders/lokesh.jpg">
+                  <canvas class="ascii-portrait-canvas" width="320" height="435" aria-hidden="true"></canvas>
+                  <img src="assets/founders/lokesh.jpg" alt="Lokesh, Co-Founder &amp; Creative Technologist" class="founder-photo" loading="lazy" width="800" height="1088">
+                </div>
                 <figcaption>
                   <h3>Lokesh</h3>
-                  <p>Co-Founder</p>
+                  <span class="founder-role">Co-Founder &amp; Creative Technologist</span>
+                  <p class="founder-bio">Engineering real-time 3D experiences, generative visuals, and interactive tech.</p>
                 </figcaption>
               </figure>
             </div>
@@ -639,22 +765,27 @@
         </svg>
       </div>
     </section>
+  </main>
 
-    <!-- ================= FOOTER SECTION ================= -->
-    <footer class="footer-section" id="contact" role="contentinfo" aria-label="Site Footer">
-      <!-- Top CTA: Interactive Let's talk · Start a project -->
-      <section class="ft" id="contact-cta" aria-label="Start a project">
-        <div class="ft-inner">
-          <h2 data-scr>Let’s talk</h2>
-          <div class="cta-btn-wrap">
-            <span class="ring"></span>
-            <a class="btn" href="https://mail.google.com/mail/?view=cm&fs=1&to=asciisupport@gmail.com" target="_blank" rel="noopener noreferrer" id="cta" aria-label="Start a project">
-              <i class="fill"></i>
-              <span class="lbl"><span>Start a project</span><span>Start a project</span></span>
-            </a>
-          </div>
+  <!-- ================= FOOTER SECTION ================= -->
+  <footer class="footer-section" id="contact" role="contentinfo" aria-label="Site Footer">
+    <!-- Top CTA: Interactive Let's talk · Start a project -->
+    <section class="ft" id="contact-cta" aria-label="Start a project">
+      <div class="ft-inner">
+        <h2 data-scr>Let’s talk</h2>
+        <div class="cta-btn-wrap">
+          <span class="ring"></span>
+          <a class="btn" href="https://mail.google.com/mail/?view=cm&fs=1&to=asciisupport@gmail.com" target="_blank" rel="noopener noreferrer" id="cta" aria-label="Start a project">
+            <i class="fill"></i>
+            <span class="lbl" aria-hidden="true"><span>Start a project</span><span>Start a project</span></span>
+          </a>
+          <a class="btn btn-whatsapp" href="https://wa.me/919701173777?text=Hi%20ASCIITECH%2C%20I%20would%20like%20to%20enquire%20about%20a%20project." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" style="margin-right:8px;"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.662a11.835 11.835 0 0 0 5.715 1.455h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.488-8.412Z"/></svg>
+            <span>WhatsApp</span>
+          </a>
         </div>
-      </section>
+      </div>
+    </section>
 
       <!-- Dark Footer Body with 5 Columns in One Row -->
       <div class="footer-body">
@@ -663,26 +794,28 @@
             <!-- Column 1: ASCIITECH Wordmark & Copyright -->
             <div class="footer-col footer-col-brand reveal-item" style="--col-idx: 0">
               <a href="#hero" class="footer-wordmark wordmark" aria-label="ASCIITECH Homepage">ASCIITECH</a>
-              <p class="footer-copyright">© 2026</p>
+              <p class="footer-copyright">&copy; 2026 ASCIITECH STUDIO</p>
             </div>
 
-            <!-- Column 2: Explore (Home, Services, Websites) -->
+            <!-- Column 2: Explore -->
             <div class="footer-col footer-col-nav reveal-item" style="--col-idx: 1">
               <h3 class="footer-col-heading">Explore</h3>
               <ul class="footer-links-list">
-                <li><a href="#hero" class="footer-link">Home</a></li>
-                <li><a href="#services" class="footer-link">Services</a></li>
-                <li><a href="#showcase" class="footer-link">Websites</a></li>
+                <li><a href="#hero" class="footer-link">Curated Studio</a></li>
+                <li><a href="#core-disciplines" class="footer-link">Disciplines</a></li>
+                <li><a href="#process" class="footer-link">Process</a></li>
+                <li><a href="#founders" class="footer-link">The Founders</a></li>
               </ul>
             </div>
 
-            <!-- Column 3: Work (Logos, Posters, Founders) -->
+            <!-- Column 3: Work -->
             <div class="footer-col footer-col-nav reveal-item" style="--col-idx: 2">
               <h3 class="footer-col-heading">Work</h3>
               <ul class="footer-links-list">
-                <li><a href="#brand-identity" class="footer-link">Logos</a></li>
-                <li><a href="posters.html" class="footer-link">Posters</a></li>
-                <li><a href="#founders" class="footer-link">Founders</a></li>
+                <li><a href="#showcase" class="footer-link">Selected Work</a></li>
+                <li><a href="#brand-identity" class="footer-link">Brand Decks</a></li>
+                <li><a href="posters.html" class="footer-link">Poster Gallery</a></li>
+                <li><a href="#motion-video" class="footer-link">Motion Craft</a></li>
               </ul>
             </div>
 
@@ -705,50 +838,68 @@
                     <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.662a11.835 11.835 0 0 0 5.715 1.455h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.488-8.412Z"/>
                   </svg>
                 </a>
-                <!-- Instagram -->
-                <a href="https://www.instagram.com/asciitech_?utm_source=ig_web_button_share_sheet&xtok=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" class="social-circle-btn" aria-label="Follow ASCIITECH on Instagram">
-                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-                  </svg>
-                </a>
               </div>
             </div>
+          </div>
+
+          <!-- Large Architectural Brand Wordmark (Item 17) -->
+          <div class="footer-giant-wordmark" aria-hidden="true">
+            <span>ASCIITECH</span>
           </div>
         </div>
       </div>
     </footer>
 
-    <!-- In-Site PDF Viewer Modal (Desktop) -->
-    <div class="pdf-modal" id="pdfViewerModal" role="dialog" aria-modal="true" aria-hidden="true">
-      <div class="pdf-modal-backdrop" id="pdfModalBackdrop"></div>
-      <div class="pdf-modal-dialog">
-        <div class="pdf-modal-header">
-          <div class="pdf-modal-brand-info">
-            <span class="pdf-modal-tag">BRAND DECK</span>
-            <h3 class="pdf-modal-title" id="pdfModalTitle">Surprise Cakes — Brand Deck</h3>
-          </div>
-          <div class="pdf-modal-actions">
-            <a href="#" id="pdfModalDownload" class="pdf-btn pdf-btn-secondary" download target="_blank" rel="noopener noreferrer" aria-label="Download PDF">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-              <span>Download</span>
-            </a>
-            <button type="button" class="pdf-modal-close" id="pdfModalClose" aria-label="Close PDF viewer">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-            </button>
-          </div>
+  <!-- In-Site PDF Viewer Modal (Desktop) -->
+  <div class="pdf-modal" id="pdfViewerModal" role="dialog" aria-modal="true" aria-label="Brand Deck PDF Viewer" aria-hidden="true" inert>
+    <div class="pdf-modal-backdrop" id="pdfModalBackdrop"></div>
+    <div class="pdf-modal-dialog">
+      <div class="pdf-modal-header">
+        <div class="pdf-modal-brand-info">
+          <span class="pdf-modal-tag">BRAND IDENTITY DECK</span>
+          <h3 class="pdf-modal-title" id="pdfModalTitle">Surprise Cakes — Brand Deck</h3>
         </div>
-        <div class="pdf-modal-body">
-          <div class="pdf-modal-loader" id="pdfModalLoader" aria-hidden="true">
-            <div class="pdf-spinner"></div>
-            <span>Loading brand deck...</span>
-          </div>
-          <iframe id="pdfViewerFrame" class="pdf-frame" title="Brand Deck PDF Viewer"></iframe>
+        <div class="pdf-modal-actions">
+          <a href="#" id="pdfModalOpenTab" class="pdf-btn pdf-btn-primary" target="_blank" rel="noopener noreferrer" aria-label="Open PDF deck in full screen">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+            <span>Open in Tab</span>
+          </a>
+          <a href="#" id="pdfModalDownload" class="pdf-btn pdf-btn-secondary" download target="_blank" rel="noopener noreferrer" aria-label="Download PDF">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            <span>Download</span>
+          </a>
+          <button type="button" class="pdf-modal-close" id="pdfModalClose" aria-label="Close PDF viewer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
         </div>
       </div>
+      <div class="pdf-modal-body">
+        <div class="pdf-modal-loader" id="pdfModalLoader" aria-hidden="true">
+          <div class="pdf-spinner"></div>
+          <span>Loading brand deck...</span>
+        </div>
+        <object id="pdfViewerObject" class="pdf-frame" type="application/pdf" data="" title="Brand Deck PDF Document">
+          <iframe id="pdfViewerFrame" class="pdf-frame" title="Brand Deck PDF Viewer">
+            <div class="pdf-fallback-view">
+              <div class="pdf-fallback-icon">
+                <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+              </div>
+              <h4 class="pdf-fallback-title">Brand Deck Document Ready</h4>
+              <p class="pdf-fallback-desc">Click below to open the complete presentation in high resolution or download the deck:</p>
+              <div class="pdf-fallback-actions">
+                <a href="#" id="pdfFallbackOpenBtn" class="pdf-btn pdf-btn-primary" target="_blank" rel="noopener noreferrer">Open Brand Deck (.PDF)</a>
+                <a href="#" id="pdfFallbackDownloadBtn" class="pdf-btn pdf-btn-secondary" download>Download File</a>
+              </div>
+            </div>
+          </iframe>
+        </object>
+      </div>
     </div>
-  </main>
+  </div>
+
+  <!-- Core Libraries -->
+  <script src="assets/loader/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" integrity="sha384-tKsJDT6PlUI0pSBt9/sBKJluKgA19/a6mBrDsZaXotLB4ZYfMGM6xt6/WgGpYhTm" crossorigin="anonymous"></script>
 
   <!-- 3D Peacock Loader Scripts -->
   <script src="assets/loader/peacock_model.js"></script>

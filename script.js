@@ -548,6 +548,7 @@ document.addEventListener('DOMContentLoaded', () => {
     isMenuOpen = true;
     menuToggle.setAttribute('aria-expanded', 'true');
     menuPanel.classList.add('is-open');
+    menuPanel.removeAttribute('inert');
     menuPanel.setAttribute('aria-hidden', 'false');
     menuScrim.classList.add('is-open');
     document.body.classList.add('menu-open', 'scroll-locked');
@@ -570,6 +571,7 @@ document.addEventListener('DOMContentLoaded', () => {
     isMenuOpen = false;
     menuToggle.setAttribute('aria-expanded', 'false');
     menuPanel.classList.remove('is-open');
+    menuPanel.setAttribute('inert', '');
     menuPanel.setAttribute('aria-hidden', 'true');
     menuScrim.classList.remove('is-open');
     document.body.classList.remove('menu-open', 'scroll-locked');
@@ -661,15 +663,20 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // --------------------------------------------------------------------------
-  // Direct Gmail Web Compose Redirect for "Contact Us" & Inquiries
+  // Global Contact Constant & Direct Email Compose Handlers
   // --------------------------------------------------------------------------
-  const GMAIL_COMPOSE_URL = 'https://mail.google.com/mail/?view=cm&fs=1&to=asciisupport@gmail.com';
+  const CONTACT_EMAIL = 'asciisupport@gmail.com';
+  window.CONTACT_EMAIL = CONTACT_EMAIL;
+  const GMAIL_COMPOSE_URL = `https://mail.google.com/mail/?view=cm&fs=1&to=${CONTACT_EMAIL}`;
+  window.GMAIL_COMPOSE_URL = GMAIL_COMPOSE_URL;
+
   document.addEventListener('click', (e) => {
     const targetLink = e.target.closest('a');
     if (!targetLink) return;
     const href = targetLink.getAttribute('href') || '';
     const text = (targetLink.textContent || '').trim().toLowerCase();
     if (
+      href.includes(CONTACT_EMAIL) ||
       href.includes('asciisupport@gmail.com') ||
       href.startsWith('mailto:') ||
       targetLink.classList.contains('footer-cta-btn') ||
@@ -751,8 +758,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const pdfBackdrop = document.getElementById('pdfModalBackdrop');
   const pdfCloseBtn = document.getElementById('pdfModalClose');
   const pdfFrame = document.getElementById('pdfViewerFrame');
+  const pdfViewerObject = document.getElementById('pdfViewerObject');
   const pdfTitleEl = document.getElementById('pdfModalTitle');
   const pdfDownloadBtn = document.getElementById('pdfModalDownload');
+  const pdfOpenTabBtn = document.getElementById('pdfModalOpenTab');
+  const pdfFallbackOpenBtn = document.getElementById('pdfFallbackOpenBtn');
+  const pdfFallbackDownloadBtn = document.getElementById('pdfFallbackDownloadBtn');
   const pdfLoader = document.getElementById('pdfModalLoader');
   let isPdfModalOpen = false;
   let brandHoverTimer = null;
@@ -784,34 +795,63 @@ document.addEventListener('DOMContentLoaded', () => {
     } catch (e) {}
 
     if (isMobileDevice()) {
-      // Mobile: open directly in the dedicated native app / browser PDF handler
-      window.location.href = pdfUrl;
+      // Mobile: open directly in the dedicated native app / browser PDF handler in new tab
+      window.open(pdfUrl, '_blank', 'noopener,noreferrer');
       return;
     }
 
-    // Desktop: directly open inside the website only via in-site modal viewer
-    if (!pdfModal || !pdfFrame) return;
+    // Desktop: in-site modal viewer with multiple robust fallback paths
+    if (!pdfModal) {
+      window.open(pdfUrl, '_blank', 'noopener,noreferrer');
+      return;
+    }
+
+    const cleanTitle = title || 'Brand Deck';
+    const cleanFileName = cleanTitle.replace(/[^a-zA-Z0-9_-]/g, '_').toLowerCase() + '.pdf';
 
     if (pdfTitleEl) {
-      pdfTitleEl.textContent = title || 'Brand Deck';
+      pdfTitleEl.textContent = cleanTitle;
     }
     if (pdfDownloadBtn) {
       pdfDownloadBtn.setAttribute('href', pdfUrl);
-      const cleanFileName = (title || 'brand-deck').replace(/[^a-zA-Z0-9_-]/g, '_').toLowerCase() + '.pdf';
       pdfDownloadBtn.setAttribute('download', cleanFileName);
     }
+    if (pdfOpenTabBtn) {
+      pdfOpenTabBtn.setAttribute('href', pdfUrl);
+    }
+    if (pdfFallbackOpenBtn) {
+      pdfFallbackOpenBtn.setAttribute('href', pdfUrl);
+    }
+    if (pdfFallbackDownloadBtn) {
+      pdfFallbackDownloadBtn.setAttribute('href', pdfUrl);
+      pdfFallbackDownloadBtn.setAttribute('download', cleanFileName);
+    }
+
     if (pdfLoader) {
       pdfLoader.classList.remove('is-hidden');
     }
 
-    pdfFrame.onload = () => {
+    if (pdfViewerObject) {
+      pdfViewerObject.data = pdfUrl;
+    }
+    if (pdfFrame) {
+      pdfFrame.onload = () => {
+        if (pdfLoader) {
+          pdfLoader.classList.add('is-hidden');
+        }
+      };
+      pdfFrame.src = pdfUrl;
+    }
+
+    // Ensure loader hides after reasonable time even if object load event doesn't fire
+    window.setTimeout(() => {
       if (pdfLoader) {
         pdfLoader.classList.add('is-hidden');
       }
-    };
-    pdfFrame.src = pdfUrl;
+    }, 1200);
 
     pdfModal.classList.add('is-open');
+    pdfModal.removeAttribute('inert');
     pdfModal.setAttribute('aria-hidden', 'false');
     document.body.classList.add('pdf-modal-open');
     isPdfModalOpen = true;
@@ -831,12 +871,16 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!isPdfModalOpen || !pdfModal) return;
 
     pdfModal.classList.remove('is-open');
+    pdfModal.setAttribute('inert', '');
     pdfModal.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('pdf-modal-open');
     isPdfModalOpen = false;
 
     if (pdfFrame) {
       pdfFrame.src = 'about:blank';
+    }
+    if (pdfViewerObject) {
+      pdfViewerObject.data = '';
     }
 
     if (lenis) {
@@ -883,6 +927,12 @@ document.addEventListener('DOMContentLoaded', () => {
       clearTimeout(brandHoverTimer);
       setBrandActive(card);
     });
+    if (link) {
+      link.addEventListener('focus', () => {
+        clearTimeout(brandHoverTimer);
+        setBrandActive(card);
+      });
+    }
 
     // Unified activation handler: on mobile, 1st tap selects, 2nd tap on active opens PDF
     function handleCardActivation(e) {
@@ -1100,7 +1150,11 @@ document.addEventListener('DOMContentLoaded', () => {
     card.addEventListener('click', () => {
       const url = card.getAttribute('data-url');
       if (!url) return;
-      window.open(url, '_blank', 'noopener,noreferrer');
+      if (url.startsWith('case-studies/') || url.endsWith('.html')) {
+        window.location.href = url;
+      } else {
+        window.open(url, '_blank', 'noopener,noreferrer');
+      }
     });
   });
 
@@ -1218,7 +1272,7 @@ document.addEventListener('DOMContentLoaded', () => {
           ease: 'power2.out',
           overwrite: true,
           onUpdate: () => {
-            el.textContent = Math.round(o.v) + (el.dataset.n === '100' ? '%' : '+');
+            el.textContent = Math.round(o.v) + (el.dataset.n === '92' || el.dataset.n === '100' ? '%' : '+');
           }
         });
       });
@@ -1226,7 +1280,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function resetCounters() {
       document.querySelectorAll('.lt [data-n]').forEach((el) => {
-        el.textContent = '0' + (el.dataset.n === '100' ? '%' : '+');
+        el.textContent = '0' + (el.dataset.n === '92' || el.dataset.n === '100' ? '%' : '+');
       });
     }
 
@@ -1733,6 +1787,162 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     } catch (e) {}
   }
+
+  // ==========================================================================
+  // Founders ASCII-to-Photo Interactive Resolver (Item 14)
+  // Generative ASCII matrix resolving to crisp photography on hover/scroll
+  // ==========================================================================
+  function initAsciiFounders() {
+    if (prefersReducedMotion) return;
+
+    const asciiWraps = document.querySelectorAll('.ascii-portrait-wrap');
+    if (!asciiWraps.length) return;
+
+    const ASCII_CHARS = '@#S%?*+;:,. ';
+
+    asciiWraps.forEach((wrap) => {
+      const canvas = wrap.querySelector('.ascii-portrait-canvas');
+      const img = wrap.querySelector('.founder-photo');
+      if (!canvas || !img) return;
+
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      let isHovered = false;
+      let progress = 0;
+      let animId = null;
+
+      const sampleCanvas = document.createElement('canvas');
+      const sampleCtx = sampleCanvas.getContext('2d', { willReadFrequently: true });
+      const cols = 52;
+
+      function renderAscii() {
+        const W = wrap.clientWidth || 300;
+        const H = wrap.clientHeight || (W * (img.naturalHeight / (img.naturalWidth || 1))) || 360;
+        if (canvas.width !== W || canvas.height !== H) {
+          canvas.width = W;
+          canvas.height = H;
+        }
+
+        const rows = Math.max(10, Math.round(cols * (H / W) * 0.52));
+        sampleCanvas.width = cols;
+        sampleCanvas.height = rows;
+
+        if (img.complete && img.naturalWidth) {
+          sampleCtx.drawImage(img, 0, 0, cols, rows);
+          const imgData = sampleCtx.getImageData(0, 0, cols, rows).data;
+
+          ctx.clearRect(0, 0, W, H);
+          ctx.fillStyle = '#0c0b0a';
+          ctx.fillRect(0, 0, W, H);
+
+          const charW = W / cols;
+          const charH = H / rows;
+          const fontSize = Math.floor(charH * 1.05);
+          ctx.font = `600 ${fontSize}px 'JetBrains Mono', ui-monospace, monospace`;
+          ctx.textBaseline = 'top';
+
+          for (let y = 0; y < rows; y++) {
+            for (let x = 0; x < cols; x++) {
+              const idx = (y * cols + x) * 4;
+              const r = imgData[idx];
+              const g = imgData[idx + 1];
+              const b = imgData[idx + 2];
+              const brightness = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+
+              const charIdx = Math.floor((1 - brightness) * (ASCII_CHARS.length - 1));
+              const char = ASCII_CHARS[charIdx];
+
+              if (brightness > 0.65) {
+                ctx.fillStyle = '#FF8C1A';
+              } else if (brightness > 0.35) {
+                ctx.fillStyle = '#f2f2ef';
+              } else {
+                ctx.fillStyle = 'rgba(142, 142, 147, 0.4)';
+              }
+
+              ctx.fillText(char, x * charW, y * charH);
+            }
+          }
+        }
+      }
+
+      if (img.complete) {
+        renderAscii();
+      } else {
+        img.addEventListener('load', renderAscii, { once: true });
+      }
+
+      window.addEventListener('resize', () => {
+        requestAnimationFrame(renderAscii);
+      }, { passive: true });
+
+      function updateTransition() {
+        const target = isHovered ? 1 : 0;
+        progress += (target - progress) * 0.08;
+        canvas.style.opacity = (1 - progress).toFixed(3);
+
+        if (Math.abs(target - progress) > 0.008) {
+          animId = requestAnimationFrame(updateTransition);
+        } else {
+          progress = target;
+          canvas.style.opacity = (1 - progress).toFixed(3);
+          animId = null;
+        }
+      }
+
+      wrap.addEventListener('mouseenter', () => {
+        isHovered = true;
+        if (!animId) animId = requestAnimationFrame(updateTransition);
+      });
+
+      wrap.addEventListener('mouseleave', () => {
+        isHovered = false;
+        if (!animId) animId = requestAnimationFrame(updateTransition);
+      });
+    });
+  }
+
+  // ==========================================================================
+  // Page Transitions (Item 20)
+  // ==========================================================================
+  function initPageTransitions() {
+    if (prefersReducedMotion) return;
+
+    document.querySelectorAll('a[href^="case-studies/"], a[href$=".html"]').forEach((link) => {
+      link.addEventListener('click', (e) => {
+        const href = link.getAttribute('href');
+        if (!href || href.startsWith('#') || link.target === '_blank') return;
+
+        e.preventDefault();
+        document.body.style.transition = 'opacity 0.32s cubic-bezier(0.16, 1, 0.3, 1)';
+        document.body.style.opacity = '0';
+
+        setTimeout(() => {
+          window.location.href = href;
+        }, 300);
+      });
+    });
+  }
+
+  // ==========================================================================
+  // Live Studio Clock (Item 21)
+  // ==========================================================================
+  function updateStudioLiveTime() {
+    const timeEl = document.getElementById('studio-live-time');
+    if (!timeEl) return;
+    try {
+      const now = new Date();
+      const options = { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hour12: false };
+      timeEl.textContent = new Intl.DateTimeFormat('en-GB', options).format(now) + ' IST';
+    } catch (e) {}
+  }
+  updateStudioLiveTime();
+  setInterval(updateStudioLiveTime, 30000);
+
+  // Initialize new modules
+  initAsciiFounders();
+  initPageTransitions();
 
   // Restore section on load, pageshow, and after layout settles
   restoreActiveSection();
