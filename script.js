@@ -18,6 +18,33 @@ document.addEventListener('DOMContentLoaded', () => {
 
   let isMenuOpen = false;
 
+  // Safe storage wrapper with in-memory fallback for Tracking Prevention / restricted contexts
+  const memoryStorage = Object.create(null);
+  const safeSessionStorage = {
+    getItem(key) {
+      try {
+        return window.sessionStorage
+          ? window.sessionStorage.getItem(key)
+          : (Object.prototype.hasOwnProperty.call(memoryStorage, key) ? memoryStorage[key] : null);
+      } catch (e) {
+        return Object.prototype.hasOwnProperty.call(memoryStorage, key) ? memoryStorage[key] : null;
+      }
+    },
+    setItem(key, value) {
+      const str = String(value);
+      memoryStorage[key] = str;
+      try {
+        if (window.sessionStorage) window.sessionStorage.setItem(key, str);
+      } catch (e) {}
+    },
+    removeItem(key) {
+      delete memoryStorage[key];
+      try {
+        if (window.sessionStorage) window.sessionStorage.removeItem(key);
+      } catch (e) {}
+    }
+  };
+
   // --------------------------------------------------------------------------
   // Smooth Inertial Scrolling via Lenis & Parallax Tracking
   // --------------------------------------------------------------------------
@@ -647,7 +674,10 @@ document.addEventListener('DOMContentLoaded', () => {
             duration: 1.2,
           });
         } else {
-          const targetSection = document.querySelector(href);
+          let targetSection = null;
+          try {
+            targetSection = document.querySelector(href);
+          } catch (err) {}
           if (targetSection) {
             targetSection.scrollIntoView({ behavior: 'smooth' });
           }
@@ -758,7 +788,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const pdfBackdrop = document.getElementById('pdfModalBackdrop');
   const pdfCloseBtn = document.getElementById('pdfModalClose');
   const pdfFrame = document.getElementById('pdfViewerFrame');
-  const pdfViewerObject = document.getElementById('pdfViewerObject');
+  const pdfFallbackView = document.getElementById('pdfFallbackView');
   const pdfTitleEl = document.getElementById('pdfModalTitle');
   const pdfDownloadBtn = document.getElementById('pdfModalDownload');
   const pdfOpenTabBtn = document.getElementById('pdfModalOpenTab');
@@ -767,6 +797,31 @@ document.addEventListener('DOMContentLoaded', () => {
   const pdfLoader = document.getElementById('pdfModalLoader');
   let isPdfModalOpen = false;
   let brandHoverTimer = null;
+  let pdfLoaderTimer = null;
+  let activePdfRequestId = 0;
+
+  function normalizePdfUrl(url) {
+    if (!url) return '';
+    if (/^(https?:)?\/\//i.test(url) || url.startsWith('/')) return url;
+    return '/' + url.replace(/^\.\//, '');
+  }
+
+  function showPdfFallback() {
+    if (pdfLoader) pdfLoader.classList.add('is-hidden');
+    if (pdfFrame) pdfFrame.style.display = 'none';
+    if (pdfFallbackView) {
+      pdfFallbackView.removeAttribute('hidden');
+      pdfFallbackView.style.display = 'flex';
+    }
+  }
+
+  function hidePdfFallback() {
+    if (pdfFallbackView) {
+      pdfFallbackView.setAttribute('hidden', '');
+      pdfFallbackView.style.display = 'none';
+    }
+    if (pdfFrame) pdfFrame.style.display = 'block';
+  }
 
   function setBrandActive(targetCard) {
     if (!targetCard || targetCard.classList.contains('is-active')) return;
@@ -785,14 +840,13 @@ document.addEventListener('DOMContentLoaded', () => {
     );
   }
 
-  function openPdf(pdfUrl, title) {
+  function openPdf(rawPdfUrl, title) {
+    const pdfUrl = normalizePdfUrl(rawPdfUrl);
     if (!pdfUrl) return;
 
-    try {
-      sessionStorage.setItem('peacock_skip_once', '1');
-      sessionStorage.setItem('asciitech_last_scroll_y', Math.round(window.scrollY).toString());
-      sessionStorage.setItem('asciitech_return_target', '#brand-identity');
-    } catch (e) {}
+    safeSessionStorage.setItem('peacock_skip_once', '1');
+    safeSessionStorage.setItem('asciitech_last_scroll_y', Math.round(window.scrollY).toString());
+    safeSessionStorage.setItem('asciitech_return_target', '#brand-identity');
 
     if (isMobileDevice()) {
       // Mobile: open directly in the dedicated native app / browser PDF handler in new tab
@@ -800,11 +854,15 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
-    // Desktop: in-site modal viewer with multiple robust fallback paths
+    // Desktop: in-site modal viewer with verified fallback handling
     if (!pdfModal) {
       window.open(pdfUrl, '_blank', 'noopener,noreferrer');
       return;
     }
+
+    const requestId = ++activePdfRequestId;
+    clearTimeout(pdfLoaderTimer);
+    hidePdfFallback();
 
     const cleanTitle = title || 'Brand Deck';
     const cleanFileName = cleanTitle.replace(/[^a-zA-Z0-9_-]/g, '_').toLowerCase() + '.pdf';
@@ -831,24 +889,31 @@ document.addEventListener('DOMContentLoaded', () => {
       pdfLoader.classList.remove('is-hidden');
     }
 
-    if (pdfViewerObject) {
-      pdfViewerObject.data = pdfUrl;
-    }
     if (pdfFrame) {
       pdfFrame.onload = () => {
+        if (requestId !== activePdfRequestId) return;
         if (pdfLoader) {
           pdfLoader.classList.add('is-hidden');
         }
+        try {
+          if (pdfFrame.contentDocument && pdfFrame.contentDocument.contentType === 'text/html') {
+            showPdfFallback();
+          }
+        } catch (err) {}
+      };
+      pdfFrame.onerror = () => {
+        if (requestId !== activePdfRequestId) return;
+        showPdfFallback();
       };
       pdfFrame.src = pdfUrl;
     }
 
-    // Ensure loader hides after reasonable time even if object load event doesn't fire
-    window.setTimeout(() => {
-      if (pdfLoader) {
+    // Ensure loader hides after reasonable time even if iframe load event behaves differently
+    pdfLoaderTimer = window.setTimeout(() => {
+      if (requestId === activePdfRequestId && pdfLoader) {
         pdfLoader.classList.add('is-hidden');
       }
-    }, 1200);
+    }, 1500);
 
     pdfModal.classList.add('is-open');
     pdfModal.removeAttribute('inert');
@@ -870,17 +935,21 @@ document.addEventListener('DOMContentLoaded', () => {
   function closePdfModal() {
     if (!isPdfModalOpen || !pdfModal) return;
 
+    activePdfRequestId++;
+    clearTimeout(pdfLoaderTimer);
+
     pdfModal.classList.remove('is-open');
     pdfModal.setAttribute('inert', '');
     pdfModal.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('pdf-modal-open');
     isPdfModalOpen = false;
 
+    hidePdfFallback();
+
     if (pdfFrame) {
-      pdfFrame.src = 'about:blank';
-    }
-    if (pdfViewerObject) {
-      pdfViewerObject.data = '';
+      pdfFrame.onload = null;
+      pdfFrame.onerror = null;
+      pdfFrame.removeAttribute('src');
     }
 
     if (lenis) {
@@ -1673,9 +1742,14 @@ document.addEventListener('DOMContentLoaded', () => {
   smoothScrollLinks.forEach((anchor) => {
     anchor.addEventListener('click', (e) => {
       const href = anchor.getAttribute('href');
-      if (!href || href === '#') return;
+      if (!href || !href.startsWith('#') || href.length <= 1) return;
 
-      const targetEl = document.querySelector(href);
+      let targetEl = null;
+      try {
+        targetEl = document.querySelector(href);
+      } catch (err) {
+        return;
+      }
       if (targetEl) {
         e.preventDefault();
         if (window.lenis) {
@@ -1729,10 +1803,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   let saveSectionTimer = null;
   function saveCurrentSection() {
-    try {
-      const current = getCurrentlyViewedSection();
-      sessionStorage.setItem('asciitech_active_section', current);
-    } catch (e) {}
+    const current = getCurrentlyViewedSection();
+    safeSessionStorage.setItem('asciitech_active_section', current);
   }
 
   window.addEventListener('scroll', () => {
@@ -1746,16 +1818,14 @@ document.addEventListener('DOMContentLoaded', () => {
   // Track outgoing links to posters.html to remember return position
   document.querySelectorAll('a[href*="posters.html"]').forEach((link) => {
     link.addEventListener('click', () => {
-      try {
-        sessionStorage.setItem('peacock_skip_once', '1');
-        sessionStorage.setItem('asciitech_active_section', 'showcase');
-      } catch (e) {}
+      safeSessionStorage.setItem('peacock_skip_once', '1');
+      safeSessionStorage.setItem('asciitech_active_section', 'showcase');
     });
   });
 
   function restoreActiveSection() {
     try {
-      const targetId = sessionStorage.getItem('asciitech_active_section');
+      const targetId = safeSessionStorage.getItem('asciitech_active_section');
       if (!targetId || targetId === 'hero') {
         if (window.scrollY > 0) {
           if (window.lenis) {
@@ -1867,7 +1937,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       }
 
-      if (img.complete) {
+      if (img.complete && img.naturalWidth > 0) {
         renderAscii();
       } else {
         img.addEventListener('load', renderAscii, { once: true });
