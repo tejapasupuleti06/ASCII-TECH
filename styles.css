@@ -4235,35 +4235,3 @@ body.header--solid .footer-wordmark {
   text-decoration-color: var(--color-accent);
   text-underline-offset: 3px;
 }
-
-/* ==========================================================================
-   Large Architectural Brand Wordmark (Item 17)
-   ========================================================================== */
-.footer-giant-wordmark {
-  width: 100%;
-  text-align: center;
-  overflow: hidden;
-  user-select: none;
-  pointer-events: none;
-  padding-top: clamp(2.5rem, 5vw, 5rem);
-  padding-bottom: clamp(1rem, 2vw, 2.5rem);
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  margin-top: 3rem;
-}
-
-.footer-giant-wordmark span {
-  display: block;
-  font-family: var(--font-display);
-  font-size: clamp(3.5rem, 15vw, 15rem);
-  font-weight: 800;
-  letter-spacing: -0.04em;
-  line-height: 0.85;
-  color: transparent;
-  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.14);
-  text-transform: uppercase;
-  transition: -webkit-text-stroke 0.4s ease;
-}
-
-.footer-section:hover .footer-giant-wordmark span {
-  -webkit-text-stroke: 1.5px rgba(255, 140, 26, 0.28);
-}

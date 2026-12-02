@@ -802,8 +802,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function normalizePdfUrl(url) {
     if (!url) return '';
-    if (/^(https?:)?\/\//i.test(url) || url.startsWith('/')) return url;
-    return '/' + url.replace(/^\.\//, '');
+    let normalized = url;
+    if (!/^(https?:)?\/\//i.test(normalized) && !normalized.startsWith('/')) {
+      normalized = '/' + normalized.replace(/^\.\//, '');
+    }
+    // Ensure a cache-busting version query is present so browsers never reuse stale immutable DENY responses
+    if (normalized.indexOf('?') === -1 && /\.pdf$/i.test(normalized)) {
+      normalized += '?v=2';
+    }
+    return normalized;
   }
 
   function showPdfFallback() {
