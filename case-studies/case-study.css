@@ -238,6 +238,102 @@ img {
   color: rgba(242, 242, 239, 0.85);
 }
 
+.cs-narrative-body p + p {
+  margin-top: 1.1rem;
+}
+
+.cs-detail-list {
+  margin-top: 1.35rem;
+  list-style: none;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.cs-detail-list li {
+  position: relative;
+  padding-left: 1.25rem;
+  font-size: clamp(0.95rem, 1.05vw, 1.08rem);
+  line-height: 1.55;
+  color: rgba(242, 242, 239, 0.78);
+}
+
+.cs-detail-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
+.cs-detail-list strong {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.cs-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1.35rem;
+}
+
+.cs-swatch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--color-primary);
+}
+
+.cs-swatch-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  flex-shrink: 0;
+}
+
+.cs-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin-top: 1.75rem;
+}
+
+.cs-metric-card {
+  padding: 1.25rem 1.35rem;
+  border-radius: 14px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.cs-metric-value {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2vw, 1.75rem);
+  font-weight: 700;
+  color: var(--color-accent);
+  line-height: 1.15;
+}
+
+.cs-metric-label {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  line-height: 1.45;
+  letter-spacing: 0.03em;
+  color: var(--color-secondary);
+}
+
 .cs-placeholder-badge {
   display: inline-block;
   padding: 6px 12px;
